@@ -1,23 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:porra_dam/app/app.dart';
 
 void main() {
-  testWidgets('Entrar en la porra lleva a la pantalla de Jornada',
+  testWidgets('Sin alias se ve la bienvenida y el Form valida',
       (tester) async {
-    await tester.pumpWidget(const App());
+    await tester.pumpWidget(const ProviderScope(child: PorraApp()));
+    await tester.pumpAndSettle();
 
-    // El botón empieza deshabilitado hasta rellenar alias y sala.
+    // redirect: sin alias, la app abre en /bienvenida
     expect(find.text('Entrar en la porra ->'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField).at(0), 'JM');
-    await tester.enterText(find.byType(TextField).at(1), '2A - DAM - 2026');
+    // Enviar vacío muestra los errores de los validator
+    await tester.tap(find.text('Entrar en la porra ->'));
     await tester.pump();
+    expect(find.text('Escribe tu alias'), findsOneWidget);
+    expect(find.text('Escribe tu sala'), findsOneWidget);
+  });
 
+  testWidgets('Con alias y sala entra en Jornada', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: PorraApp()));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'JM');
+    await tester.enterText(find.byType(TextFormField).at(1), '2A - DAM');
+    await tester.tap(find.text('Entrar en la porra ->'));
+    await tester.pump();
+    // 'JM' tiene 2 letras: el validator lo rechaza
+    expect(find.text('Mínimo 3 caracteres'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'JMEstan');
     await tester.tap(find.text('Entrar en la porra ->'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Jornada 2'), findsOneWidget);
-    expect(find.textContaining('Hola, JM'), findsOneWidget);
+    // Ya en la ShellRoute: barra inferior y partidos leídos del JSON
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('Jornada 1'), findsOneWidget);
+    expect(find.textContaining('Hola, JMEstan'), findsOneWidget);
   });
 }

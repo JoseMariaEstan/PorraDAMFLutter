@@ -1,49 +1,60 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/data/datos_ejemplo.dart';
-import '../../../core/models/partido.dart';
+import '../../bienvenida/bienvenida.dart';
+import '../providers/clasificacion_provider.dart';
 import '../widgets/fila_clasificacion.dart';
 
 /// Pestaña Clasificación: ranking general con tu fila resaltada.
-class VistaClasificacion extends StatelessWidget {
-  const VistaClasificacion({super.key, required this.alias});
-
-  final String alias;
+/// Tus puntos vienen de puntosTotalesProvider (a través de
+/// clasificacionProvider), así que tu posición cambia sola.
+class VistaClasificacion extends ConsumerWidget {
+  const VistaClasificacion({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final texto = Theme.of(context).textTheme;
     final colores = Theme.of(context).colorScheme;
+    final ranking = ref.watch(clasificacionProvider);
+    final sala = ref.watch(salaProvider);
 
-    // Metemos al usuario en su posición dentro de la lista fija.
-    final participantes = [...otrosParticipantes]..insert(
-        posicionUsuario - 1,
-        Participante(alias: alias, puntos: puntosUsuario),
-      );
-
-    return ListView(
+    return ListView.builder(
       padding: const EdgeInsets.all(16),
-      children: [
-        Text(
-          'Clasificación general',
-          style: texto.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '${participantes.length} participantes',
-          style: texto.bodyMedium?.copyWith(color: colores.onSurfaceVariant),
-        ),
-        const SizedBox(height: 8),
-        for (var i = 0; i < participantes.length; i++) ...[
-          FilaClasificacion(
-            posicion: i + 1,
-            alias: participantes[i].alias,
-            puntos: participantes[i].puntos,
-            esYo: i + 1 == posicionUsuario,
+      itemCount: ranking.length + 1, // +1: la cabecera
+      itemBuilder: (context, i) {
+        if (i == 0) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 4,
+              children: [
+                Text(
+                  'Clasificación general',
+                  style: texto.headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  'Sala $sala · ${ranking.length} participantes',
+                  style: texto.bodyMedium
+                      ?.copyWith(color: colores.onSurfaceVariant),
+                ),
+              ],
+            ),
+          );
+        }
+
+        final participante = ranking[i - 1];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: FilaClasificacion(
+            posicion: i,
+            alias: participante.alias,
+            puntos: participante.puntos,
+            esYo: participante.esYo,
           ),
-          const SizedBox(height: 4),
-        ],
-      ],
+        );
+      },
     );
   }
 }

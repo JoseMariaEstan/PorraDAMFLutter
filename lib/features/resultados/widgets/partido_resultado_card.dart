@@ -1,27 +1,26 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/models/equipo.dart';
-import '../../../core/models/partido.dart';
 import '../../../core/widgets/escudo_equipo.dart';
+import '../../jornada/jornada.dart';
 
-/// Tarjeta con el resultado real, tu porra y los puntos que te ha dado.
+/// Tarjeta con el resultado oficial, tu porra y los puntos que te ha dado.
 class PartidoResultadoCard extends StatelessWidget {
-  const PartidoResultadoCard({super.key, required this.resultado});
+  const PartidoResultadoCard({
+    super.key,
+    required this.partido,
+    required this.pronostico,
+    required this.puntos,
+  });
 
-  final ResultadoJornada resultado;
-
-  String get _textoPorra {
-    final p = resultado.pronostico;
-    if (p == null) return 'No hiciste pronóstico';
-    final porra = 'Tu porra: ${p.golesLocal} - ${p.golesVisitante}';
-    return resultado.partido.jugado ? porra : '$porra · aún no se ha jugado';
-  }
+  final Partido partido;
+  final Pronostico? pronostico; // null = no hizo pronóstico
+  final int? puntos; // null = sin pronóstico, no puntúa
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final partido = resultado.partido;
-    final puntos = resultado.puntos;
+    final p = pronostico;
 
     return Card(
       margin: EdgeInsets.zero,
@@ -44,7 +43,9 @@ class PartidoResultadoCard extends StatelessWidget {
                       equipo: partido.visitante,
                       goles: partido.golesVisitante),
                   Text(
-                    _textoPorra,
+                    p == null
+                        ? 'No hiciste pronóstico'
+                        : 'Tu porra: ${p.local} - ${p.visitante}',
                     style: tema.textTheme.labelMedium?.copyWith(
                       color: tema.colorScheme.onSurfaceVariant,
                     ),
@@ -72,7 +73,7 @@ class _FilaResultado extends StatelessWidget {
   const _FilaResultado({required this.equipo, required this.goles});
 
   final Equipo equipo;
-  final int? goles; // null = aún no se ha jugado
+  final int? goles;
 
   @override
   Widget build(BuildContext context) {
