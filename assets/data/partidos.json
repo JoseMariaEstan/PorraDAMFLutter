@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "jornada": 1,
+    "local": { "nombre": "Atlético Marina", "iniciales": "AM", "color": "#B3261E" },
+    "visitante": { "nombre": "UD Huerta", "iniciales": "UH", "color": "#2E7D32" },
+    "golesLocal": 2,
+    "golesVisitante": 1
+  },
+  {
+    "id": 2,
+    "jornada": 1,
+    "local": { "nombre": "Racing Costa", "iniciales": "RC", "color": "#1565C0" },
+    "visitante": { "nombre": "Real Sierra", "iniciales": "RS", "color": "#6A1B9A" },
+    "golesLocal": 0,
+    "golesVisitante": 0
+  },
+  {
+    "id": 3,
+    "jornada": 1,
+    "local": { "nombre": "CF Albufera", "iniciales": "CA", "color": "#F9A825" },
+    "visitante": { "nombre": "SD Olivar", "iniciales": "SO", "color": "#558B2F" },
+    "golesLocal": 3,
+    "golesVisitante": 1
+  },
+  {
+    "id": 4,
+    "jornada": 1,
+    "local": { "nombre": "Deportivo Faro", "iniciales": "DF", "color": "#00838F" },
+    "visitante": { "nombre": "Unión Puerto", "iniciales": "UP", "color": "#D84315" },
+    "golesLocal": 1,
+    "golesVisitante": 2
+  },
+  {
+    "id": 5,
+    "jornada": 1,
+    "local": { "nombre": "CD Salinas", "iniciales": "CS", "color": "#37474F" },
+    "visitante": { "nombre": "Club Almendro", "iniciales": "CL", "color": "#4E342E" },
+    "golesLocal": null,
+    "golesVisitante": null
+  }
+]

@@ -15,11 +15,9 @@ class EscudoEquipo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: tamano,
-      height: tamano,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    return CircleAvatar(
+      radius: tamano / 2,
+      backgroundColor: color,
       child: Text(
         iniciales,
         style: Theme.of(context).textTheme.labelMedium?.copyWith(

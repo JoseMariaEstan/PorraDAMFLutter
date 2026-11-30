@@ -1,0 +1,12 @@
+[
+  { "nombre": "Atlético Marina", "iniciales": "AM", "color": "#B3261E" },
+  { "nombre": "UD Huerta", "iniciales": "UH", "color": "#2E7D32" },
+  { "nombre": "Racing Costa", "iniciales": "RC", "color": "#1565C0" },
+  { "nombre": "Real Sierra", "iniciales": "RS", "color": "#6A1B9A" },
+  { "nombre": "CF Albufera", "iniciales": "CA", "color": "#F9A825" },
+  { "nombre": "SD Olivar", "iniciales": "SO", "color": "#558B2F" },
+  { "nombre": "Deportivo Faro", "iniciales": "DF", "color": "#00838F" },
+  { "nombre": "Unión Puerto", "iniciales": "UP", "color": "#D84315" },
+  { "nombre": "CD Salinas", "iniciales": "CS", "color": "#37474F" },
+  { "nombre": "Club Almendro", "iniciales": "CL", "color": "#4E342E" }
+]
